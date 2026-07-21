@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* ───────────── Design Tokens ───────────── */
+@theme inline {
+  /* Colors */
+  --color-primary: #0F0F0F;
+  --color-secondary: #1B1B1B;
+  --color-gold: #C8A96A;
+  --color-champagne: #E8DCC8;
+  --color-ivory: #F8F6F3;
+  --color-text: #2A2A2A;
+
+  /* Fonts */
+  --font-playfair: var(--font-playfair-display);
+  --font-inter: var(--font-inter);
+}
+
+/* ───────────── Base Reset ───────────── */
+:root {
+  --background: #0F0F0F;
+  --foreground: #F8F6F3;
+}
+
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ───────────── Custom Scrollbar ───────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0F0F0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8A96A40;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C8A96A80;
+}
+
+/* ───────────── Selection ───────────── */
+::selection {
+  background: #C8A96A22;
+  color: #C8A96A;
+}
+
+/* ───────────── Utility Classes ───────────── */
+.font-playfair {
+  font-family: var(--font-playfair-display), Georgia, "Times New Roman", serif;
+}
+
+.font-inter {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+
+/* ───────────── Focus styles ───────────── */
+:focus-visible {
+  outline: 1px solid #C8A96A60;
+  outline-offset: 3px;
+}
+
+/* ───────────── Smooth transitions ───────────── */
+a, button {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ───────────── Cursor hiding for custom cursor ───────────── */
+@media (hover: hover) {
+  * {
+    cursor: none !important;
+  }
+}
+
+
+/* Ensure masonry images never crowd each other */
+.masonry-grid {
+  column-gap: 3rem;
+}
+.masonry-grid > * {
+  margin-bottom: 3rem;
+  break-inside: avoid;
+}
